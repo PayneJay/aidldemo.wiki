@@ -31,15 +31,25 @@ CallAdapter就是来适配OkHttpCall实例的，结合上面的代码来说的�
 ### 使用场景：
 ### 在Android源码中的使用
 ## 策略模式
-完成一项任务，往往可以有多种不同的方式，每一种方式称为一个策略，我们可以根据环境或者条件的不同选择不同的策略来完成该项任务。针对这种情况，一种常规的做法是将多个策略写在一个类中，通过if…else或者switch等条件判断语句来选择具体的算法。这种方式实现简单、快捷，但维护成本很高，当添加新的策略时，需要修改源代码，这违背了开闭原则和单一原则。仍以CallAdapter为例，不同的CallAdapter代表着不同的策略，当我们调用这些不同的适配器的方法时，就能得到不同的结果，这就是策略模式。
+完成一项任务，往往可以有多种不同的方式，每一种方式称为一个策略，我们可以根据环境或者条件的不同选择不同的策略来完成该项任务。针对这种情况，一种常规的做法是将多个策略写在一个类中，通过if…else或者switch等条件判断语句来选择具体的算法。这种方式实现简单、快捷，但维护成本很高，当添加新的策略时，需要修改源代码，这违背了开闭原则和单一原则。仍以CallAdapter为例，不同的CallAdapter代表着不同的策略，当我们调用这些不同的适配器的方法时，就能得到不同的结果，这就是策略模式。<br>
+Retrofit中使用的地方：
+> `public abstract CallAdapter<?> get(Type returnType, Annotation[] annotations, Retrofit retrofit);`
+> `<R> T adapt(Call<R> call);`
 ### 定义：
 ### 使用场景：
+1. 针对同一类型问题的多种处理方式，仅仅是具体行为有差别时。
+1. 需要安全的封装多种同一类型的操作时。
+1. 出现同一抽象多个子类，而又需要使用if-else 或者 switch-case来选择时。
 ### 在Android源码中的使用
-`public abstract CallAdapter<?> get(Type returnType, Annotation[] annotations, Retrofit retrofit);
-`
-<br>
-`<R> T adapt(Call<R> call);
-`
+Android动画中的插值器就是使用策略模式。这里以LinearInterpolator和CycleInterpolator为例：
+* LinearInterpolator <br>
+`public float getInterpolation(float input) {
+      return input;
+  }`
+* CycleInterpolator <br>
+`public float getInterpolation(float input) {
+      return (float)(Math.sin(2 * mCycles * Math.PI * input));
+  }`
 ## 原型模式
 原型模式是一种创建型模式，主要用于对象复制。使用原型模式创建对象比直接new一个对象在性能上要好的多，因为Object类的clone方法是一个本地方法，它直接操作内存中的二进制流。使用原型模式的另一个好处是简化对象的创建，使得创建对象就像在编辑文档时的复制粘贴。基于以上优点，在需要重复地创建相似对象时可以考虑使用原型模式。比如需要在一个循环体内创建对象，假如对象创建过程比较复杂或者循环次数很多的话，使用原型模式不但可以简化创建过程，而且可以使系统的整体性能提高很多。
 ### 定义：
